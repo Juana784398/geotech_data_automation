@@ -25,35 +25,26 @@ Key objectives included eliminating manual data entry errors, streamlining the Q
 
 * **Data Validation Rules:** Implemented validation logic to ensure only realistic moisture percentage values are accepted, helping identify entry anomalies and maintain data integrity.
 
-* **Single Source of Truth:** Established Access as the authoritative backend database while Excel serves as the reporting and visualization layer.
 
 
 ### 2. Dynamic Data Pipeline (Excel, Power Query & M)
 
-* **Environment-Agnostic File Connectivity:** Eliminated "Hardcoded Path" issues by implementing a dynamic file-pathing system.
-  
-  * An Excel formula automatically extracts the current workbook directory.
-  * The folder path is stored as a named range/parameter.
-  * Power Query M-code references this variable dynamically to locate the Access database regardless of folder location or machine.
+* **Dynamic Path Resolution:** Eliminated "Hardcoded Path" issues by engineering a dynamic connection string. An Excel formula extracts the local directory, which is then passed into Power Query as a named parameter. This allows the M-code to locate the Access database automatically on any machine.
 
 * **Access Database Integration:** Established a relational connection between Excel and the `.accdb` database for automated retrieval of laboratory records.
 
 * **Automated ETL Workflow:** Power Query cleans, transforms, and structures raw laboratory data into a report-ready format while preserving data consistency.
 
-* **Data-Integrity:** Data flows from Access into Excel to maintain database integrity while enabling flexible front-end reporting.
+* **Data-Integrity:** Established Access as the reliable backend database while Excel serves as the reporting and visualization layer, ensuring data flows into Excel without compromising the source records.
 
 
 ### 3. Interactive Engineering Dashboard
 
-* **Pivot Table Processing Engine:**
+* **Pivot Table Analysis Engine:** Data is processed through an automated table on a dedicated  datasheet. This layer aggregates results into a Summary Grid, grouping laboratory data by borehole and depth for rapid engineering comparison.
   
-  * A **Summary Grid** groups data by Borehole and Depth for rapid engineering comparison.
-  * A **Validation Filter Layer** restricts analysis to samples that passed QA/QC validation checks.
-
-* **Dynamic Visualizations:**  
-  * **Moisture Distribution:** Clustered bar charts for cross-borehole comparison.
-  * **Moisture Profile:** Line charts visualizing moisture trends relative to depth.
 * **QA/QC Alert System:** Implemented Conditional Formatting to visually flag "Too Dry" or "Too Wet" errors based on engineering thresholds.
+
+* **Dynamic Visualizations:**  The dashboard features two primary analytical views: a Moisture Distribution Chart for cross-borehole comparison and a vertical Moisture Profile visualizing subsurface trends relative to the ground surface.
 
 * **Interactive Slicers:** Users can instantly filter dashboards by Project ID and validation status.
 
@@ -82,7 +73,7 @@ Key objectives included eliminating manual data entry errors, streamlining the Q
 
 ## How to Use
 1. **Setup:** Ensure the Excel Workbook and the Access Database are saved in the same folder.
-2. **Data Entry:** Input results into Access via the **Data Entry Form** or direct table entry. Save and close Access.
+2. **Data Entry:** Input results into Access via the Data Entry Form or direct table entry. Save and close Access.
 3. **Initialization:** Open Excel; the path variable will resolve automatically.
 4. **Analysis:** Use Slicers to filter by Project or Validation status.
 5. **Generate:** Click the **Generate Report** button. The VBA engine will sync data, manage metadata placement, and export the PDF.
