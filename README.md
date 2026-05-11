@@ -1,86 +1,80 @@
 # Geotechnical Lab Reporting Automation System
 
-## Overview
+## Project Overview
 
-This project delivers an end-to-end data pipeline to automate geotechnical soil analysis and reporting. By integrating MS Access with Power Query and VBA, the system centralizes data storage, automates complex transformations, and generates standardized engineering reports.
+This project delivers an end-to-end data automation pipeline for geotechnical laboratory reporting using MS Access, Excel, Power Query, and VBA.
 
-Key objectives included eliminating manual data entry errors, streamlining the QA/QC validation process, and engineering a dynamic file-pathing system to ensure full portability across different user environments.
+The system centralizes laboratory data storage, automates ETL workflows, and generates standardized engineering reports through a one-click reporting interface. The primary goal was to reduce manual reporting effort, improve data integrity, and create a portable reporting solution across multiple user environments.
+
+
+## Key Features
+
+- Automated synchronization between MS Access and Excel using Power Query  
+- One-click VBA workflow for data refresh and PDF generation  
+- Dynamic file-path resolution for cross-machine portability  
+- QA/QC validation system for identifying unrealistic moisture values  
+- Interactive dashboards for analyzing moisture trends across boreholes and project sites  
+- Automated timestamping and metadata placement during report generation  
 
 
 ## Tools & Skills
 
-* **Database & ETL:** MS Access, Power Query, Relational Database Design
-* **Excel & Reporting:** Pivot Tables, Pivot Charts, Interactive Dashboards, Data Visualization
-* **Automation:** VBA, Dynamic File Path Handling, Automated PDF Export
-* **Data Management:** Data Validation, QA/QC Logic, Data Reporting
+- **Database & ETL:** MS Access, Power Query, Relational Database Design  
+- **Automation:** VBA Macros, Automated PDF Export, Dynamic File Path Handling  
+- **Excel Reporting:** Pivot Tables, Pivot Charts, Interactive Dashboards  
+- **Data Management:** Data Validation, QA/QC Logic, Structured Reporting Workflows  
 
 
-## Key Features & Workflow
+## System Architecture
 
-### 1. Database Management & Relational Storage (MS Access)
+### 1. Relational Database Backend (MS Access)
 
-* **Centralized Relational Database:** Designed an MS Access database (`tbl_LabResults`) to store geotechnical laboratory data, including Project IDs, Borehole Numbers, Sample Depths, Moisture Content, and validation status.
-
-* **Streamlined Data Entry:** Developed a customized **Access Data Entry Form** to provide a guided interface for technicians, ensuring data is captured accurately at the source.
-
-* **Data Validation Rules:** Implemented validation logic to ensure only realistic moisture percentage values are accepted, helping identify entry anomalies and maintain data integrity.
+- Designed a centralized relational database tables: `tbl_LabResults` and `tbl_Projects`.  
+- Created a guided Access Data Entry Form for structured laboratory input  
+- Implemented validation rules to prevent unrealistic moisture percentage entries  
 
 
+### 2. Automated ETL Pipeline (Power Query)
 
-### 2. Dynamic Data Pipeline (Excel, Power Query & M)
+- Built automated connections between Excel and the Access database
+- Developed Power Query transformations to clean and structure laboratory records  
+- Engineered a dynamic path-resolution system to eliminate hardcoded file paths and enable portable deployment across multiple local environments 
 
-* **Dynamic Path Resolution:** Eliminated "Hardcoded Path" issues by engineering a dynamic connection string. An Excel formula extracts the local directory, which is then passed into Power Query as a named parameter. This allows the M-code to locate the Access database automatically on any machine.
+### 3. Interactive Dashboard & Reporting Layer
 
-* **Access Database Integration:** Established a relational connection between Excel and the `.accdb` database for automated retrieval of laboratory records.
-
-* **Automated ETL Workflow:** Power Query cleans, transforms, and structures raw laboratory data into a report-ready format while preserving data consistency.
-
-* **Data-Integrity:** Established Access as the reliable backend database while Excel serves as the reporting and visualization layer, ensuring data flows into Excel without compromising the source records.
-
-
-### 3. Interactive Engineering Dashboard
-
-* **Pivot Table Analysis Engine:** Data is processed through an automated table on a dedicated  datasheet. This layer aggregates results into a Summary Grid, grouping laboratory data by borehole and depth for rapid engineering comparison.
-  
-* **QA/QC Alert System:** Implemented Conditional Formatting to visually flag "Too Dry" or "Too Wet" errors based on engineering thresholds.
-
-* **Dynamic Visualizations:**  The dashboard features two primary analytical views: a Moisture Distribution Chart for cross-borehole comparison and a vertical Moisture Profile visualizing subsurface trends relative to the ground surface.
-
-* **Interactive Slicers:** Users can instantly filter dashboards by Project ID and validation status.
-
-* **Optimized Reporting Layout:** Dashboard objects and print settings were configured for clean single-page PDF exports while excluding UI-only controls from printed reports.
-
+- Built Pivot Table dashboards for depth and moisture trend analysis  
+- Implemented conditional formatting to flag QA/QC anomalies.
+- Added slicers for filtering by Project ID and validation status  
+- Optimized dashboard layout for clean single-page PDF exports  
 
 ### 4. VBA Automation Engine
 
-* **One-Click Execution:** A robust macro handles the end-to-end refresh and export process. 
+- Developed a one-click macro to automate:
+  - Data refresh  
+  - Metadata cleanup  
+  - Timestamp insertion  
+  - PDF export  
 
-* **Synchronous Refresh Logic:** Configured `.BackgroundQuery = False` to ensure all data is fully loaded from Access before the PDF is generated.
+- Configured synchronous refresh logic (`.BackgroundQuery = False`) to ensure report accuracy before export  
+- Added dynamic positioning logic to prevent overlapping dashboard elements during regeneration  
 
-
-* **Smart Content Positioning:** The macro dynamically detects the final populated row and chart positions to accurately place timestamps and report metadata regardless of dataset size.
-
-* **Legacy Cleanup:** Existing timestamps and report metadata are automatically cleared before regeneration to prevent layout corruption or overlap.
-
-* **Dynamic Footer Automation:** Inserts a "Report Generated" timestamp automatically at runtime.
-
-* **Automated PDF Export:** Generates professional PDF reports using the `ThisWorkbook.Path` property to ensure portable saving across systems.
-
-## Project Structure
-* [Excel Dashboard](./Geotech_Lab_Project.xlsm) — The reporting interface and VBA engine.
-* [Access Database](./Trek_Geotech_Lab.accdb) — The relational data backend and entry form.
-* [Sample Report](./Geotech_Summary_Sample.pdf) — An example of the final automated output.
-
-## How to Use
-1. **Setup:** Ensure the Excel Workbook and the Access Database are saved in the same folder.
-2. **Data Entry:** Input results into Access via the Data Entry Form or direct table entry. Save and close Access.
-3. **Initialization:** Open Excel; the path variable will resolve automatically.
-4. **Analysis:** Use Slicers to filter by Project or Validation status.
-5. **Generate:** Click the **Generate Report** button. The VBA engine will sync data, manage metadata placement, and export the PDF.
-
-## Key Outcomes
-* **Efficiency:** Replaced manual formatting with a one-click automated workflow.
-* **Integrity:** Automated QA/QC flags reduced the risk of reporting analytical outliers.
-* **Portability:** The system is "Plug-and-Play" across different local environments.
 ---
+
+## Project Assets
   
+* [Excel Dashboard](./Geotech_Lab_Project.xlsm) - The reporting interface and VBA engine.
+* [Access Database](./Trek_Geotech_Lab.accdb) - The relational data backend and entry form.
+* [Sample Report](./Geotech_Summary_Sample.pdf) - An example of the final automated output.
+
+---
+
+## Outcome
+
+The system transforms a traditionally manual engineering reporting workflow into an automated, structured reporting solution.
+
+This project demonstrates the ability to:
+- Design relational database structures  
+- Build ETL pipelines using Power Query  
+- Automate reporting workflows with VBA  
+- Create interactive engineering dashboards  
+- Develop portable reporting systems with minimal manual intervention  
